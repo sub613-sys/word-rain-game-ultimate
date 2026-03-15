@@ -7,8 +7,7 @@
   <title>Teacher Control</title>
   <link rel="stylesheet" href="style.css" />
   <script src="/socket.io/socket.io.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-</head>
+  </head>
 <body class="teacher-page">
   <div class="teacher-shell">
     <div class="teacher-header">
@@ -98,11 +97,14 @@ sun=태양</textarea>
     const studentUrl = window.location.origin + "/";
     studentUrlEl.value = studentUrl;
 
-    new QRCode(document.getElementById("qrBox"), {
-      text: studentUrl,
-      width: 220,
-      height: 220
-    });
+    const qrBox = document.getElementById("qrBox");
+    const qrImg = document.createElement("img");
+    qrImg.alt = "학생 접속 QR";
+    qrImg.width = 220;
+    qrImg.height = 220;
+    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(studentUrl);
+    qrBox.innerHTML = "";
+    qrBox.appendChild(qrImg);
 
     function parseWords() {
       return wordsEl.value
